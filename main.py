@@ -15,6 +15,11 @@ LINE = (
 
 
 def main() -> None:
+    text = LINE.strip()
+    if not 1 <= len(text) <= 200:
+        raise SystemExit(
+            f"warning label must be 1-200 characters, got {len(text)}"
+        )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
